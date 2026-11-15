@@ -1,5 +1,5 @@
 // Agent skills, grouped by the stage of work they help with.
-// Categories render in this order: plan, write, review.
+// Categories render in this order: workflows, plan, write, review.
 //
 // A category's blurb says when to reach for its skills, so keep it general
 // enough to cover anything added later.
@@ -13,10 +13,20 @@
 
 export const skillCategories = [
   {
-    id: "plan",
-    title: "Plan",
-    blurb: "Before building. Turning an idea into a spec and a plan.",
+    id: "workflows",
+    title: "Workflows",
+    blurb:
+      "One command that runs the whole job, from plan to review. Pick one; they give the agent competing rules.",
     skills: [
+      {
+        name: "pstack",
+        href: "https://github.com/cursor/plugins/tree/main/pstack",
+        source: "Cursor",
+        description:
+          "Type /pstack:poteto-mode and it picks a playbook for the task (bug fix, feature, refactor, perf, shipping), then runs the skills each step needs, unslop included.",
+        install:
+          "claude plugin marketplace add cursor/plugins && claude plugin install pstack@cursor-plugins",
+      },
       {
         name: "superpowers",
         href: "https://github.com/obra/superpowers",
@@ -24,6 +34,21 @@ export const skillCategories = [
         description:
           "A set of skills that hand off to each other: brainstorm the idea, write a plan, build it test-first with subagents, then request a code review.",
         install: "/plugin install superpowers@claude-plugins-official",
+      },
+    ],
+  },
+  {
+    id: "plan",
+    title: "Plan",
+    blurb: "Before building. Turning an idea into a spec and a plan.",
+    skills: [
+      {
+        name: "grill-me",
+        href: "https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me",
+        source: "Matt Pocock",
+        description:
+          "Questions you in rounds, each with a recommended answer, until every decision in the plan is settled. It looks up facts itself and only asks you for decisions.",
+        install: "npx skills@latest add mattpocock/skills --skill grill-me grilling",
       },
     ],
   },
