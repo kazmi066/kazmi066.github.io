@@ -88,6 +88,15 @@ export const skillCategories = [
     id: "review",
     title: "Review",
     blurb: "Before anything ships. Checking work for problems.",
-    skills: [],
+    skills: [
+      {
+        name: "ocd",
+        href: "https://github.com/zainzafar90/skills/tree/main/skills/ocd",
+        source: "Zain Zafar",
+        description:
+          "A last-mile polish pass over screens and code: it proves each finding with a screenshot or file:line, ranks the list, and only fixes once you approve it.",
+        install: "npx skills add zainzafar90/skills --skill ocd",
+      },
+    ],
   },
 ];
