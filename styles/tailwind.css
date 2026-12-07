@@ -10,21 +10,6 @@
 @source "../scripts";
 @source "../data";
 
-/*
-  `dark:` utilities apply when the inline head script set .dark, or, if
-  that script never ran, when the OS prefers dark and nothing set .light.
-*/
-@custom-variant dark {
-  &:where(.dark, .dark *) {
-    @slot;
-  }
-  @media (prefers-color-scheme: dark) {
-    &:where(:root:not(.light), :root:not(.light) *) {
-      @slot;
-    }
-  }
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -44,39 +29,9 @@
   --font-sans: var(--font-sans);
 }
 
-/*
-  The hand waves once when the page loads and again on hover. Two
-  identical keyframes so hover restarts the animation instead of reusing
-  the finished one.
-*/
-@theme {
-  --animate-wave: wave 1.6s ease-in-out 0.3s;
-  --animate-wave-again: wave-again 1.6s ease-in-out;
-
-  @keyframes wave {
-    0%, 60%, 100% { rotate: 0deg; }
-    10%, 30% { rotate: 14deg; }
-    20% { rotate: -8deg; }
-    40% { rotate: -4deg; }
-    50% { rotate: 10deg; }
-  }
-
-  @keyframes wave-again {
-    0%, 60%, 100% { rotate: 0deg; }
-    10%, 30% { rotate: 14deg; }
-    20% { rotate: -8deg; }
-    40% { rotate: -4deg; }
-    50% { rotate: 10deg; }
-  }
-}
-
-.wave {
-  transform-origin: 70% 70%;
-}
-
 /* Resources page */
 .resource-link {
-  @apply text-sm text-muted-foreground transition-colors hover:text-foreground;
+  @apply text-[15px] text-foreground transition-colors hover:text-muted-foreground;
 }
 
 .resource-link:hover .arrow {
@@ -84,12 +39,12 @@
 }
 
 .book-link {
-  @apply text-sm transition-colors;
-  color: color-mix(in srgb, var(--muted-foreground), #7c3aed 35%);
+  @apply text-[15px] transition-colors;
+  color: var(--tint);
 }
 
 .book-link:hover {
-  color: color-mix(in srgb, var(--foreground), #7c3aed 35%);
+  color: var(--foreground);
 }
 
 .book-link:hover .arrow {

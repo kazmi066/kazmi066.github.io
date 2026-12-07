@@ -1,9 +1,6 @@
-// Icons live in assets/stack. Most come from svgl.app; `icon` is a pair
-// when the logo needs a separate light-theme and dark-theme file.
-const themed = (name, ext = "svg") => ({
-  light: `assets/stack/${name}-light.${ext}`,
-  dark: `assets/stack/${name}-dark.${ext}`,
-});
+// Icons live in assets/stack. Most come from svgl.app; `dark` picks the
+// variant of a logo drawn for dark backgrounds.
+const dark = (name) => `assets/stack/${name}-dark.svg`;
 const single = (file) => `assets/stack/${file}`;
 
 export const stack = [
@@ -11,12 +8,12 @@ export const stack = [
     id: "coding",
     title: "Coding",
     items: [
-      { name: "Cursor", url: "https://cursor.com", icon: themed("cursor") },
+      { name: "Cursor", url: "https://cursor.com", icon: dark("cursor") },
       { name: "Claude Code", url: "https://claude.com/product/claude-code", icon: single("claude-code.svg") },
-      { name: "ChatGPT", url: "https://chatgpt.com", icon: themed("openai") },
-      { name: "OpenCode", url: "https://opencode.ai", icon: themed("opencode") },
-      { name: "Devin", url: "https://devin.ai", icon: themed("devin") },
-      { name: "Grok", url: "https://grok.com", icon: themed("grok") },
+      { name: "ChatGPT", url: "https://chatgpt.com", icon: dark("openai") },
+      { name: "OpenCode", url: "https://opencode.ai", icon: dark("opencode") },
+      { name: "Devin", url: "https://devin.ai", icon: dark("devin") },
+      { name: "Grok", url: "https://grok.com", icon: dark("grok") },
       { name: "T3 Code", url: "https://t3.codes", icon: single("t3code.png") },
     ],
   },
@@ -36,8 +33,8 @@ export const stack = [
       { name: "Macshot", url: "https://macshot.io", icon: single("macshot.png") },
       { name: "Discord", url: "https://discord.com", icon: single("discord.svg") },
       { name: "Slack", url: "https://slack.com", icon: single("slack.svg") },
-      { name: "GitHub Desktop", url: "https://desktop.github.com", icon: themed("github") },
-      { name: "MongoDB Compass", url: "https://www.mongodb.com/products/tools/compass", icon: themed("mongodb") },
+      { name: "GitHub Desktop", url: "https://desktop.github.com", icon: dark("github") },
+      { name: "MongoDB Compass", url: "https://www.mongodb.com/products/tools/compass", icon: dark("mongodb") },
       { name: "Postman", url: "https://www.postman.com", icon: single("postman.svg") },
       { name: "Jira", url: "https://www.atlassian.com/software/jira", icon: single("jira.svg") },
       { name: "Google Keep", url: "https://keep.google.com", icon: single("google-keep.svg") },

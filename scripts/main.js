@@ -1,264 +1,194 @@
-"use strict";
-
 import { blogs } from "../data/blogs.js";
-import { socialButtons } from "../data/social-buttons.js";
-import { projects, funLinks } from "../data/projects.js";
+import { projects, workingOn, codepens } from "../data/projects.js";
+import { roles } from "../data/experience.js";
+import { stack } from "../data/stack.js";
 
-function appInit() {
-  const blogContainer = document.getElementById("blogs-list");
-  if (blogContainer) {
-    blogContainer.innerHTML = "";
-    blogs.forEach((blogItem) => {
-      const card = document.createElement("external-card-link");
-      card.url = blogItem.url;
-      card.setAttribute("label", blogItem.title);
-      blogContainer.appendChild(card);
-    });
-  }
+const ARROW = `<svg class="ARROW_CLASS" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>`;
+const arrow = (className) => ARROW.replace("ARROW_CLASS", className);
+const NEW_TAB = '<span class="sr-only"> (opens in new tab)</span>';
 
-  const projectsList = document.getElementById("projects-list");
-  if (projectsList) {
-    projectsList.innerHTML = "";
-    const total = projects.length;
+const escape = (text) =>
+  String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-    projects.forEach((item, index) => {
-      const li = document.createElement("li");
-      li.className = "project-slide";
+const fill = (id, html) => {
+  const node = document.getElementById(id);
+  if (node) node.innerHTML = html;
+  return node;
+};
 
-      let host = item.host;
-      if (!host) {
-        try {
-          host = new URL(item.url).host.replace(/^www\./, "");
-        } catch {
-          host = item.url;
-        }
-      }
-
-      const a = document.createElement("a");
-      a.className = "project-card";
-      a.href = item.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.style.setProperty("--project-accent", item.accent || "#10b981");
-      a.setAttribute(
-        "aria-label",
-        `${item.title}. ${item.blurb || ""} (opens in new tab)`.trim(),
-      );
-
-      // Slides past the first two start off screen: load them late and low.
-      const offscreen =
-        index > 1 ? ' loading="lazy" fetchpriority="low"' : "";
-      const media = item.og
-        ? `<img class="project-og" src="${item.og}" alt="" width="800" height="420" decoding="async"${offscreen}>`
-        : `<span class="project-og project-og-placeholder">${
-            item.logo
-              ? `<img src="${item.logo}" alt="" width="48" height="48" decoding="async"${offscreen}>`
-              : ""
-          }</span>`;
-
-      a.innerHTML = `
-        <span class="project-media" aria-hidden="true">${media}</span>
-        <span class="project-title">${item.title}</span>
-        <span class="project-blurb">${item.blurb || ""}</span>
-        <span class="project-meta">
-          <span class="project-host">${host}</span>
-          <span class="project-go" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M7 17L17 7" />
-              <path d="M8 7h9v9" />
-            </svg>
-          </span>
-        </span>
-      `;
-
-      li.appendChild(a);
-      projectsList.appendChild(li);
-    });
-
-    initProjectsCarousel(total);
-  }
-
-  const funList = document.getElementById("fun-list");
-  if (funList) {
-    funList.innerHTML = "";
-    funLinks.forEach((item) => {
-      const li = document.createElement("li");
-      const card = document.createElement("external-card-link");
-      card.url = item.url;
-      card.setAttribute("label", item.title);
-      if (item.preview) card.setAttribute("preview", item.preview);
-      li.appendChild(card);
-      funList.appendChild(li);
-    });
-  }
-
-  const socialButtonsList = document.querySelector(
-    ".footer-section .social-buttons-list",
+function renderProjects() {
+  fill(
+    "projects",
+    projects
+      .map((p, i) => {
+        const media = p.og
+          ? `<div class="project-frame"><img class="project-shot" src="${p.og}" alt="" width="800" height="420" decoding="async"${i > 0 ? ' loading="lazy"' : ""}></div>`
+          : `<span class="project-badge" aria-hidden="true"><img src="${p.logo}" alt="" width="20" height="20" decoding="async" loading="lazy"></span>`;
+        const metrics = p.metrics?.length
+          ? `<div class="project-metrics">${p.metrics.map((m) => `<span>${escape(m)}</span>`).join("")}</div>`
+          : "";
+        return `
+          <li class="reveal${p.wide ? " wide" : ""}" style="--d: ${(i % 2) * 60}ms">
+            <div class="spotlight">
+              <a class="project-card" href="${p.url}" target="_blank" rel="noopener noreferrer">
+                ${media}
+                <div class="project-body">
+                  <div class="project-top">
+                    <h3 class="project-title">${escape(p.title)}</h3>
+                    <span class="project-domain">${escape(p.host)}${arrow("project-arrow")}</span>
+                  </div>
+                  <p class="project-desc">${escape(p.description)}</p>
+                  ${metrics}
+                </div>
+                ${NEW_TAB}
+              </a>
+            </div>
+          </li>`;
+      })
+      .join(""),
   );
-  if (socialButtonsList) {
-    socialButtonsList.style.display = "flex";
-    socialButtonsList.style.flexWrap = "wrap";
-    socialButtonsList.innerHTML = "";
-    socialButtons.forEach((socialButton) => {
-      const li = document.createElement("li");
-      const a = document.createElement("a");
-      a.href = socialButton.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = socialButton.title;
-      a.className = "underline underline-offset-4 hover:text-emerald-500";
-      const srLabel = document.createElement("span");
-      srLabel.className = "sr-only";
-      srLabel.textContent = " (opens in new tab)";
-      a.appendChild(srLabel);
-      li.appendChild(a);
-      socialButtonsList.appendChild(li);
+
+  // Light the card border where the pointer is.
+  document.querySelectorAll(".spotlight").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
     });
-  }
-
-  const currentYear = new Date().getFullYear();
-  const currentYearElement = document.getElementById("current-year");
-  if (currentYearElement) {
-    currentYearElement.textContent = currentYear;
-  }
-
-  function updateTime() {
-    const now = new Date();
-    const hours = now.getHours();
-    const minutes = now.getMinutes();
-    const ampm = hours >= 12 ? "PM" : "AM";
-    const displayHours = hours % 12 || 12;
-    const displayMinutes = minutes < 10 ? "0" + minutes : minutes;
-    const timeString = `${displayHours}:${displayMinutes} ${ampm}`;
-
-    const timeElement = document.getElementById("current-time");
-    if (timeElement) {
-      timeElement.textContent = timeString;
-    }
-
-    const weatherElement = document.getElementById("weather-emoji");
-    if (weatherElement) {
-      let emoji;
-      if (hours >= 5 && hours < 12) {
-        emoji = "🌅";
-      } else if (hours >= 12 && hours < 17) {
-        emoji = "☀️";
-      } else if (hours >= 17 && hours < 20) {
-        emoji = "🌆";
-      } else {
-        emoji = "🌙";
-      }
-      weatherElement.textContent = emoji;
-    }
-  }
-
-  // The clock shows minutes, so update on each minute boundary.
-  updateTime();
-  setTimeout(() => {
-    updateTime();
-    setInterval(updateTime, 60_000);
-  }, 60_000 - (Date.now() % 60_000));
-}
-
-function initProjectsCarousel(total) {
-  const track = document.getElementById("projects-track");
-  const slides = Array.from(document.querySelectorAll(".project-slide"));
-  const prev = document.getElementById("projects-prev");
-  const next = document.getElementById("projects-next");
-  const counter = document.getElementById("projects-counter");
-  const status = document.getElementById("projects-status");
-  if (!track || !slides.length || !prev || !next) return;
-
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-  const desktop = window.matchMedia("(min-width: 640px)");
-  let index = 0;
-  let scrolling = false;
-  const pad = (n) => String(n).padStart(2, "0");
-  const visibleCount = () => (desktop.matches ? 2 : 1);
-  const maxIndex = () => Math.max(0, slides.length - visibleCount());
-
-  const setIndex = (nextIndex, announce = true) => {
-    const clamped = Math.max(0, Math.min(maxIndex(), nextIndex));
-    const changed = clamped !== index;
-    index = clamped;
-    prev.disabled = index === 0;
-    next.disabled = index >= maxIndex();
-    if (counter) counter.textContent = `${pad(index + 1)} / ${pad(total)}`;
-
-    slides.forEach((slide, i) => {
-      if (i === index) slide.setAttribute("aria-current", "true");
-      else slide.removeAttribute("aria-current");
-    });
-
-    if (announce && changed && status) {
-      const title = projects[index]?.title || `Project ${index + 1}`;
-      status.textContent = `${title}, ${index + 1} of ${total}`;
-    }
-  };
-
-  const goTo = (nextIndex) => {
-    const clamped = Math.max(0, Math.min(maxIndex(), nextIndex));
-    const slideRect = slides[clamped].getBoundingClientRect();
-    const trackRect = track.getBoundingClientRect();
-    const left = track.scrollLeft + (slideRect.left - trackRect.left);
-    scrolling = true;
-    track.scrollTo({
-      left,
-      behavior: reduceMotion ? "auto" : "smooth",
-    });
-    setIndex(clamped);
-    window.setTimeout(() => {
-      scrolling = false;
-    }, reduceMotion ? 0 : 420);
-  };
-
-  prev.addEventListener("click", () => goTo(index - 1));
-  next.addEventListener("click", () => goTo(index + 1));
-
-  track.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      goTo(index - 1);
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      goTo(index + 1);
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      goTo(0);
-    } else if (event.key === "End") {
-      event.preventDefault();
-      goTo(maxIndex());
-    }
   });
-
-  const leadingIndex = () => {
-    const trackLeft = track.getBoundingClientRect().left;
-    let best = 0;
-    let bestDist = Infinity;
-    slides.forEach((slide, i) => {
-      const dist = Math.abs(slide.getBoundingClientRect().left - trackLeft);
-      if (dist < bestDist) {
-        bestDist = dist;
-        best = i;
-      }
-    });
-    return best;
-  };
-
-  track.addEventListener(
-    "scroll",
-    () => {
-      if (scrolling) return;
-      setIndex(leadingIndex());
-    },
-    { passive: true },
-  );
-
-  desktop.addEventListener("change", () => setIndex(index, false));
-  setIndex(0, false);
 }
 
-window.appInit = appInit;
-appInit();
+const platform = (url) => {
+  const host = new URL(url).host;
+  if (host.includes("medium")) return "Medium";
+  if (host.includes("hashnode")) return "Hashnode";
+  if (host.includes("dev.to")) return "Dev.to";
+  return host.replace(/^www\./, "");
+};
+
+const row = (title, meta, url, index) => `
+  <li class="reveal" style="--d: ${Math.min(index, 6) * 30}ms">
+    <a class="row" href="${url}" target="_blank" rel="noopener noreferrer">
+      <span class="row-main"><span class="row-title">${escape(title)}</span></span>
+      <span class="row-meta">${meta}</span>
+      ${NEW_TAB}
+    </a>
+  </li>`;
+
+function renderRows() {
+  fill("writing", blogs.map((b, i) => row(b.title, platform(b.url), b.url, i)).join(""));
+  fill("codepens", codepens.map((c, i) => row(c.title, "CodePen", c.url, i)).join(""));
+}
+
+function renderExperience() {
+  fill(
+    "experience",
+    roles
+      .map(
+        (r, i) => `
+        <li class="reveal" style="--d: ${i * 60}ms">
+          <div class="role-top">
+            <p class="role-name">
+              <a href="${r.url}" target="_blank" rel="noopener noreferrer">${escape(r.company)}${NEW_TAB}</a>
+              <span class="role-title">${escape(r.role)}</span>
+            </p>
+            <span class="role-period">${escape(r.period)}</span>
+          </div>
+        </li>`,
+      )
+      .join(""),
+  );
+}
+
+function renderStack() {
+  fill(
+    "stack",
+    stack
+      .map(
+        (group, i) => `
+        <div class="stack-group reveal" style="--d: ${i * 60}ms">
+          <h3 id="stack-${group.id}">${escape(group.title)}</h3>
+          <ul class="chips" aria-labelledby="stack-${group.id}">
+            ${group.items
+              .map(
+                (item) => `
+              <li>
+                <a class="chip" href="${item.url}" target="_blank" rel="noopener noreferrer">
+                  <img src="${item.icon}" alt="" width="16" height="16" decoding="async" loading="lazy">
+                  ${escape(item.name)}${NEW_TAB}
+                </a>
+              </li>`,
+              )
+              .join("")}
+          </ul>
+        </div>`,
+      )
+      .join(""),
+  );
+}
+
+// "Working on" cycles through current projects.
+function initRotator() {
+  const node = document.getElementById("working-on");
+  if (!node) return;
+  const links = workingOn
+    .map((title) => projects.find((p) => p.title === title))
+    .filter(Boolean);
+  node.innerHTML = links
+    .map((p, i) => `<a href="${p.url}" target="_blank" rel="noopener noreferrer"${i === 0 ? " data-active" : ' tabindex="-1" aria-hidden="true"'}>${escape(p.title)}${NEW_TAB}</a>`)
+    .join("");
+
+  // Size the box to the widest name so the line doesn't jump.
+  const items = [...node.children];
+  node.style.width = `${Math.max(...items.map((a) => a.scrollWidth))}px`;
+
+  if (items.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let current = 0;
+  let paused = false;
+  node.addEventListener("pointerenter", () => (paused = true));
+  node.addEventListener("pointerleave", () => (paused = false));
+  node.addEventListener("focusin", () => (paused = true));
+  node.addEventListener("focusout", () => (paused = false));
+
+  setInterval(() => {
+    if (paused || document.hidden) return;
+    const prev = items[current];
+    current = (current + 1) % items.length;
+    const next = items[current];
+    prev.removeAttribute("data-active");
+    prev.setAttribute("data-leaving", "");
+    prev.setAttribute("tabindex", "-1");
+    prev.setAttribute("aria-hidden", "true");
+    next.removeAttribute("data-leaving");
+    next.removeAttribute("tabindex");
+    next.removeAttribute("aria-hidden");
+    next.setAttribute("data-active", "");
+    setTimeout(() => prev.removeAttribute("data-leaving"), 450);
+  }, 2600);
+}
+
+function initReveal() {
+  const items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    items.forEach((el) => el.setAttribute("data-shown", ""));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.setAttribute("data-shown", "");
+        io.unobserve(entry.target);
+      });
+    },
+    { rootMargin: "0px 0px -8% 0px" },
+  );
+  items.forEach((el) => io.observe(el));
+}
+
+renderProjects();
+renderRows();
+renderExperience();
+renderStack();
+initRotator();
+initReveal();

@@ -1,64 +1,67 @@
-// og:   the project's Open Graph image, 800x420 JPEG in assets/projects/og/.
-//       Leave it out and the card shows a placeholder built from the logo
-//       and accent colour.
-// logo: only used by that placeholder.
+// og:      the project's Open Graph image, 800x420 JPEG in assets/projects/og/.
+//          Without one the card shows a small logo badge instead.
+// wide:    the card spans both columns.
+// metrics: short numbers shown in the accent colour. Update them by hand.
+//          RankLocal: admin console, Dec 7 2026.
 export const projects = [
   {
     title: "RankLocal",
-    blurb: "Local business sites, generated to rank.",
+    description:
+      "Generates local business websites built to rank on Google, then deploys them and sends their pages for indexing.",
     url: "https://ranklocal.cc/",
     host: "ranklocal.cc",
-    accent: "#f57214",
     logo: "./assets/projects/ranklocal-logo.svg",
     og: "./assets/projects/og/ranklocal.jpg",
+    wide: true,
+    metrics: ["3.2k+ users", "5.4k+ sites generated", "249 paying customers"],
   },
   {
     title: "Bhej",
-    blurb: "Share IBAN and bank details with one link.",
+    description: "Share your IBAN and bank details with one link instead of a screenshot.",
     url: "https://bhej.cc/",
     host: "bhej.cc",
-    accent: "#a3b441",
     logo: "./assets/projects/bhej-logo.png",
     og: "./assets/projects/og/bhej.jpg",
   },
   {
     title: "QuickSaas",
-    blurb: "SaaS homepages, assembled from section variants.",
+    description: "Put together a SaaS homepage by picking a variant for each section.",
     url: "https://quicksaas.cc/",
     host: "quicksaas.cc",
-    accent: "#e5e5e5",
     logo: "./assets/projects/quicksaas-logo.png",
     og: "./assets/projects/og/quicksaas.jpg",
+    metrics: ["500+ visitors"],
   },
   {
     title: "Better-launch",
-    blurb: "Product launch videos, made in the browser.",
+    description: "Make product launch videos in the browser.",
     url: "https://better-launch.cc/",
     host: "better-launch.cc",
-    accent: "#7ec8ff",
     logo: "./assets/projects/better-launch-logo.svg",
   },
   {
     title: "Heaven Design System",
-    blurb: "Components documented in Storybook.",
+    description: "A component library, documented in Storybook.",
     url: "https://kazmi066.github.io/heaven-design-system/",
-    host: "Storybook",
-    accent: "#0070f3",
+    host: "storybook",
     logo: "./assets/projects/heaven-logo.svg",
   },
 ];
 
-export const funLinks = [
+// Rotates under "Working on" in the intro.
+export const workingOn = ["RankLocal", "QuickSaas", "Bhej"];
+
+export const codepens = [
   {
-    title: "Smooth Native Accordion",
+    title: "Smooth native accordion",
     url: "https://codepen.io/kazmi066/pen/gbPNaQO",
   },
   {
-    title: "Snake Game — Button Loading",
+    title: "Snake game loading button",
     url: "https://codepen.io/kazmi066/pen/WbrKawy",
   },
   {
-    title: "Add to Cart with Offset Animation",
+    title: "Add to cart with offset animation",
     url: "https://codepen.io/kazmi066/pen/JoGmWKv",
   },
 ];

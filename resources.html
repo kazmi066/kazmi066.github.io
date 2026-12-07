@@ -5,89 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Resources | Awais Abbas</title>
     <meta name="description" content="Developers and books that shaped how Awais Abbas builds for the web." />
-    <meta name="color-scheme" content="light dark" />
-    <script>
-      // Pin a saved theme before first paint. With nothing saved, CSS
-      // follows the OS on its own.
-      try {
-        const saved = localStorage.getItem("theme");
-        if (saved === "light" || saved === "dark") {
-          document.documentElement.classList.add(saved);
-          document.querySelector('meta[name="color-scheme"]').content = saved;
-        }
-      } catch {}
-    </script>
-    <meta
-      name="theme-color"
-      content="#fcfcfc"
-      media="(prefers-color-scheme: light)" />
-    <meta
-      name="theme-color"
-      content="#000000"
-      media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0d0d0c" />
     <link rel="icon" href="/assets/favicon.ico" sizes="any" />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
     <link rel="manifest" href="/assets/manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&display=swap"
       rel="stylesheet" />
     <link rel="stylesheet" href="styles/app.css" />
     <link rel="stylesheet" href="styles/styles.css" />
   </head>
-  <body class="bg-background text-foreground">
+  <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <site-navbar></site-navbar>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <main id="main-content" class="px-4 pt-16 pb-16">
-      <div class="max-w-[768px] mx-auto">
-        <!-- Page Header -->
-        <section>
-          <h1 class="text-xl sm:text-2xl font-medium">Resources</h1>
-          <p class="text-sm text-muted-foreground mt-1">
-            A collection of stuff I find useful and inspiring.
-          </p>
+        <main id="main-content" class="shell">
+        <section class="page-head">
+          <h1>Learning resources</h1>
+          <p>The people, books and sites that shaped how I build for the web.</p>
         </section>
 
         <!-- Frontend Goats Section -->
-        <section class="mt-8">
-          <h2 class="text-base font-medium mb-2">Frontend Goats</h2>
-          <p class="text-xs text-muted-foreground mb-3">
-            Devs that inspired me the most.
+        <section class="mb-10">
+          <h2 class="text-[17px] font-medium mb-1">People</h2>
+          <p class="text-[15px] text-muted-foreground mb-3">
+            Developers I've learned the most from.
           </p>
 
-          <ul id="frontend-goats-list" class="space-y-1.5"></ul>
+          <ul id="frontend-goats-list" class="space-y-2"></ul>
 
-          <p class="text-xs text-muted-foreground mt-4 italic">
-            Adding more when I remember...
-          </p>
         </section>
 
         <!-- Books Section -->
-        <section class="mt-10">
-          <h2 class="text-base font-medium mb-2">Books</h2>
-          <p class="text-xs text-muted-foreground mb-3">
-            Stuff I keep recommending.
+        <section class="mb-10">
+          <h2 class="text-[17px] font-medium mb-1">Books</h2>
+          <p class="text-[15px] text-muted-foreground mb-3">
+            The ones I keep recommending.
           </p>
 
-          <ul id="books-list" class="space-y-1.5"></ul>
+          <ul id="books-list" class="space-y-2"></ul>
         </section>
 
-        <section class="mt-10">
-          <h2 class="text-base font-medium mb-2">Web</h2>
-          <h3 class="text-sm font-medium mb-3">Micro interactions</h3>
+        <section class="mb-10">
+          <h2 class="text-[17px] font-medium mb-1">Micro interactions</h2>
+          <p class="text-[15px] text-muted-foreground mb-3">
+            Where I go for motion ideas.
+          </p>
 
-          <ul id="micro-interactions-list" class="space-y-1.5" role="list"></ul>
+          <ul id="micro-interactions-list" class="space-y-2" role="list"></ul>
         </section>
 
+        <div class="mb-14"></div>
         <site-footer></site-footer>
-      </div>
 
       <script src="components/navbar.component.js"></script>
       <script src="components/footer.component.js"></script>
@@ -176,7 +148,7 @@
             .map(
               ({ title, author, href }) => `
                     <li class="flex items-center justify-between gap-3">
-                      <span class="text-sm text-muted-foreground">${title} - ${author}</span>
+                      <span class="text-[15px] text-foreground">${title} · ${author}</span>
                       <a
                         href="${href}"
                         target="_blank"
