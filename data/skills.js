@@ -49,14 +49,6 @@ export const skillCategories = [
           "Questions you in rounds, each with a recommended answer, until every decision in the plan is settled. It looks up facts itself and only asks you for decisions.",
         install: "npx skills@latest add mattpocock/skills --skill grill-me grilling",
       },
-      {
-        name: "pick-ui-library",
-        href: "https://aiforui.dev/skills/pick-ui-library",
-        source: "Emil Kowalski",
-        description:
-          "Checks what the project already uses and helps you decide whether to build a component or use a library.",
-        install: "npx skills@latest add emilkowalski/skills --skill pick-ui-library",
-      },
     ],
   },
   {
@@ -71,6 +63,14 @@ export const skillCategories = [
         description:
           "Around 200 guides with Baseline browser data. The agent searches them before writing UI code, so it skips patterns the platform has replaced.",
         install: "npx modern-web-guidance@latest install",
+      },
+      {
+        name: "ai-for-ui",
+        href: "https://aiforui.dev/skills",
+        source: "Emil Kowalski",
+        description:
+          "A collection for prototyping interfaces, building animations and gestures, and stress-testing components with awkward data.",
+        install: "npx skills@latest add emilkowalski/skills",
       },
       {
         name: "senior-frontend",
