@@ -14,9 +14,8 @@
 export const skillCategories = [
   {
     id: "workflows",
-    title: "Workflows",
-    blurb:
-      "One command that runs the whole job, from plan to review. Pick one; they give the agent competing rules.",
+    title: "Workflows (pick one)",
+    blurb: "One command runs the whole job, from planning through review.",
     skills: [
       {
         name: "pstack",
@@ -49,6 +48,14 @@ export const skillCategories = [
         description:
           "Questions you in rounds, each with a recommended answer, until every decision in the plan is settled. It looks up facts itself and only asks you for decisions.",
         install: "npx skills@latest add mattpocock/skills --skill grill-me grilling",
+      },
+      {
+        name: "pick-ui-library",
+        href: "https://aiforui.dev/skills/pick-ui-library",
+        source: "Emil Kowalski",
+        description:
+          "Checks what the project already uses and helps you decide whether to build a component or use a library.",
+        install: "npx skills@latest add emilkowalski/skills --skill pick-ui-library",
       },
     ],
   },
@@ -89,6 +96,14 @@ export const skillCategories = [
     title: "Review",
     blurb: "Before anything ships. Checking work for problems.",
     skills: [
+      {
+        name: "checklist-design",
+        href: "https://www.checklist.design/skill",
+        source: "Checklist Design",
+        description:
+          "Audits a screen or flow against a published design checklist, or gives quick feedback on layout, accessibility, and interaction.",
+        install: "npx skills add checklist-design/skills",
+      },
       {
         name: "ocd",
         href: "https://github.com/zainzafar90/skills/tree/main/skills/ocd",

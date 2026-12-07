@@ -79,6 +79,13 @@
           <ul id="books-list" class="space-y-1.5"></ul>
         </section>
 
+        <section class="mt-10">
+          <h2 class="text-base font-medium mb-2">Web</h2>
+          <h3 class="text-sm font-medium mb-3">Micro interactions</h3>
+
+          <ul id="micro-interactions-list" class="space-y-1.5" role="list"></ul>
+        </section>
+
         <site-footer></site-footer>
       </div>
 
@@ -96,6 +103,15 @@
             { label: "Kyle Simpson", href: "https://me.getify.com/" },
             { label: "Basher", href: "https://github.com/basher" },
             { label: "Wes Bos", href: "https://wesbos.com/" },
+          ],
+          microInteractions: [
+            { label: "DesignBookmark", href: "https://designbookmark.com/motion" },
+            { label: "Kinetics", href: "https://kinetics.colorion.co/" },
+            { label: "Dissolve", href: "https://dissolve.rselmi.com/" },
+            { label: "beUI", href: "https://beui.dev/components/motion" },
+            { label: "Devsloka UI", href: "https://ui.devsloka.in/components" },
+            { label: "Evil Charts", href: "https://evilcharts.com/docs" },
+            { label: "Beautiful UI (AI-components)", href: "https://www.beautifului.dev/" },
           ],
           books: [
             {
@@ -126,15 +142,14 @@
           ],
         };
 
-        const frontendGoatsList = document.getElementById(
-          "frontend-goats-list",
-        );
-        if (frontendGoatsList) {
-          const goats = Array.isArray(resources.frontendGoats)
-            ? resources.frontendGoats
-            : [];
+        for (const [id, links] of [
+          ["frontend-goats-list", resources.frontendGoats],
+          ["micro-interactions-list", resources.microInteractions],
+        ]) {
+          const list = document.getElementById(id);
+          if (!list) continue;
 
-          frontendGoatsList.innerHTML = goats
+          list.innerHTML = links
             .map(
               ({ label, href }) => `
                     <li>

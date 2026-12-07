@@ -13,14 +13,6 @@ export const projects = [
     og: "./assets/projects/og/ranklocal.jpg",
   },
   {
-    title: "Better-launch",
-    blurb: "Product launch videos, made in the browser.",
-    url: "https://better-launch.cc/",
-    host: "better-launch.cc",
-    accent: "#7ec8ff",
-    logo: "./assets/projects/better-launch-logo.svg",
-  },
-  {
     title: "Bhej",
     blurb: "Share IBAN and bank details with one link.",
     url: "https://bhej.cc/",
@@ -37,6 +29,14 @@ export const projects = [
     accent: "#e5e5e5",
     logo: "./assets/projects/quicksaas-logo.png",
     og: "./assets/projects/og/quicksaas.jpg",
+  },
+  {
+    title: "Better-launch",
+    blurb: "Product launch videos, made in the browser.",
+    url: "https://better-launch.cc/",
+    host: "better-launch.cc",
+    accent: "#7ec8ff",
+    logo: "./assets/projects/better-launch-logo.svg",
   },
   {
     title: "Heaven Design System",
